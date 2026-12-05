@@ -37,10 +37,46 @@ module.exports = {
                     }
                 )
             }
+            const obj ={
+                id:user._id,
+                email:user.email,
+                name:user.name
+            }
+            const jwtToken = jwt.sign(obj, process.env.JWT_SECRET, { expiresIn: '1h' })
+            return res.status(200).json({
+                message: "Login Successful..",
+                token: jwtToken
+            })
+
         } catch (error) {
-            return res.status(400).json({
-                message: "Login fail..."
+            return res.status(500).json({
+                message: "Login fail...",
+                error: error
             })
         }
+    },
+    getEnsureAuth:(req, res,next) => {
+        if (!req.headers["authorization"]) {
+            return res.status(400).json({
+                message: "Token Must be required"
+            })
+        }
+        try{
+            const data=jwt.verify(req.headers["authorization"], process.env.JWT_SECRET)
+            return next()
+        }
+        catch(error){
+            return res.status(400).json({
+                message: "Token is invalid"
+            })
+        }
+
+    },
+    getAdmin:async (req, res) => {
+        const data = await UserModel.find()
+        return res.status(200).json({
+            message: "Admin All Data",
+            data: data
+        })
     }
-}  
+}    
