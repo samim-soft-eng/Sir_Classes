@@ -2,7 +2,8 @@ const express = require("express");
 const mongo = require("mongoose");
 const app = express()
 
-app.use(express.urlencoded({extended : true}))
+app.use(express.urlencoded({extended : true})) //convert form data to object
+app.use(express.json()) //convert json data to object
 
 mongo.connect("mongodb+srv://samimdb:1234@cluster0.8lukmhj.mongodb.net/Practice").then(() => {
     console.log("Database connected");
