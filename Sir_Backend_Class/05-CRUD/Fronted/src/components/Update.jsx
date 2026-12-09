@@ -20,7 +20,7 @@ function Update() {
   
     const handleSubmit = async(e) => {
       e.preventDefault()
-      const result = await axios.post("http://localhost:9800/create",{name,email,number}) // state ar name dite hobe
+      const result = await axios.put("http://localhost:9800/update/"+id,{name,email,number}) // state ar name dite hobe
       console.log(result)
       navigate("/")
     }

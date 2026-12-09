@@ -80,6 +80,26 @@ app.get("/update/:id",(req,res) =>{
         })
     }) 
 })
+//update
+app.put("/update/:id",(req,res)=>{
+    const id=req.params.id
+    User.findByIdAndUpdate({_id:id},{
+        name:req.body.name,
+        email:req.body.email,
+        number:req.body.number
+    })
+    .then((response) =>{
+        res.json({
+            massage:"Data Updated",
+            data:response
+        })
+    }).catch((err) =>{
+        res.json({
+            massage:"Data not updated",
+            error:err
+        })
+    })
+})
 
 app.listen(9800,()=>{
     console.log("Server is running 9800 port")
