@@ -67,7 +67,7 @@ app.delete("/delete/:id",(req,res) =>{
 //update
 app.get("/update/:id",(req,res) =>{
     const id=req.params.id
-    User.findById({_id,id})
+    User.findById({_id:id})
     .then((response) =>{
         res.json({
             massage:"Data Created",

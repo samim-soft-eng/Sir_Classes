@@ -23,7 +23,7 @@ function User() {
     const navigate = useNavigate()
 
     const handleupdate= (id)=>{
-      navigate('/update/${id}')
+      navigate(`/update/${id}`)
     }
   return (
     <div>

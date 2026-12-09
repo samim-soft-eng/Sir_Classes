@@ -13,9 +13,11 @@ function Update() {
 
     const getapi = async ()=>{
       const result = await axios.get("http://localhost:9800/update/"+id)
-      setname(result.data.data,name)
-      setemail(result.data.data,email)
-      setnumber(result.data.data,number)
+      console.log(result.data.data)
+      console.log(id)
+      setname(result.data.data.name)
+      setemail(result.data.data.email)
+      setnumber(result.data.data.number)
     }
   
     const handleSubmit = async(e) => {
